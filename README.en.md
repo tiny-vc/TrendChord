@@ -4,6 +4,31 @@
 
 TrendChord is a native desktop workspace for live crypto price action and order-flow analysis, built with Rust and GPUI. It uses Binance Spot and USDT perpetual public market data without an API key.
 
+[Download](#download-and-install) · [Three live layouts](#three-live-layouts) · [Highlights](#highlights)
+
+## Three live layouts
+
+All three screenshots show the same BTC/USDT Spot workspace on live Binance data. Select an image to view it at full size.
+
+**Order flow workspace** · Keep the price chart, volume profile, order book, and structure events together to see how trades and resting liquidity behave near key prices.
+
+[![Order flow workspace with BTC/USDT candles, volume profile, order book, and structure events](docs/screenshots/trendchord-layout-order-flow.png)](docs/screenshots/trendchord-layout-order-flow.png)
+
+| Multi-timeframe | Price chart focus |
+| --- | --- |
+| [![Five-minute candles alongside the one-hour trend chart and structure events](docs/screenshots/trendchord-layout-multi-timeframe.png)](docs/screenshots/trendchord-layout-multi-timeframe.png) | [![Full-window price chart with volume, key levels, and the market-state strip](docs/screenshots/trendchord-layout-focus.png)](docs/screenshots/trendchord-layout-focus.png) |
+| Use the one-hour trend for context while tracking five-minute structure and events. | Give candles, volume, key levels, and market state the full window. |
+
+## Highlights
+
+- **Traceable price-action rules.** Distinguish intrabar boundary crosses from close confirmations, then track retests, failed breakouts, and reversals. Select an event to locate its candle and inspect the trigger price, boundary, and evidence. Swing confirmation, zone tolerance, and breakout buffers are adjustable.
+- **Context across timeframes.** Project higher-timeframe key zones onto a shorter chart. Anchor VWAP to a swing, a close-confirmed breakout, or a candle you select. Charts for the same market and pair can share crosshair time.
+- **Executed trades and resting liquidity.** Use footprint, Delta/CVD, bubbles, and volume profile to inspect trade direction, size, and price. Use the order book and heatmap to inspect resting orders and observed changes over time. Charts indicate the available data coverage.
+- **Native multi-window workspace.** Start with a preset, then dock, resize, or detach panels. Each panel can follow the workspace pair or use its own. The app saves workspace and chart settings.
+- **Visual and audio cues from live events.** Large aggressive trades, order-book changes, and structure events have distinct chart effects. Effects can be disabled, and sound is configurable on macOS. Historical events restored after a reconnect remain silent.
+
+See the [development plan (Chinese)](docs/开发规划.md) for rule definitions and implementation details.
+
 ## Download and install
 
 Open the **Assets** section on the preview release page in [GitHub Releases](https://github.com/tiny-vc/TrendChord/releases) and choose the installer for your platform.
@@ -15,11 +40,9 @@ Open the **Assets** section on the preview release page in [GitHub Releases](htt
 
 If macOS says it cannot verify the developer or check the app, confirm the file came from this repository's Releases page and check its SHA-256. After trying to launch TrendChord from Applications, go to **System Settings → Privacy & Security → Open Anyway** and confirm the app-specific prompt. If macOS says the app is damaged or will damage your computer, stop and check the download and checksum. [Apple Support](https://support.apple.com/en-us/102445)
 
-## Screenshots
+## Chart close-ups
 
-[![Multi-chart workspace showing candles, footprint, liquidity heatmap, and the liquidation timeline](docs/screenshots/trendchord-workspace.png)](docs/screenshots/trendchord-workspace.png)
-
-These screenshots use the app's built-in demo data. Select any image to open it at full size.
+These examples use the app's built-in demo data to show chart readouts and effects.
 
 | Price action and trades | Order flow and perpetuals |
 | --- | --- |
@@ -27,7 +50,7 @@ These screenshots use the app's built-in demo data. Select any image to open it 
 | [![Footprint columns splitting aggressive buy and sell volumes by price level](docs/screenshots/trendchord-footprint.png)](docs/screenshots/trendchord-footprint.png)<br>**Footprint** · Aggressor volumes and price-level imbalances | [![Volume delta bars and CVD line](docs/screenshots/trendchord-delta-cvd.png)](docs/screenshots/trendchord-delta-cvd.png)<br>**Delta/CVD** · Per-period delta and cumulative line |
 | [![Trade bubbles with a red pulse marking a large aggressive sell](docs/screenshots/trendchord-trade-bubbles.png)](docs/screenshots/trendchord-trade-bubbles.png)<br>**Trade bubbles** · Trade direction, size, and large-trade pulse | [![Open interest, funding, mark price, and the liquidation timeline](docs/screenshots/trendchord-perpetual-monitor.png)](docs/screenshots/trendchord-perpetual-monitor.png)<br>**Perpetual monitor** · Open interest, funding, and liquidations |
 
-[Watch the 11-second motion demo (MP4)](docs/screenshots/trendchord-motion-demo.mp4) · [View a live Binance screenshot](docs/screenshots/trendchord-liquidity-and-bubbles.png)
+[Watch the 11-second motion demo (MP4)](docs/screenshots/trendchord-motion-demo.mp4) · [Multi-chart effects scenario](docs/screenshots/trendchord-workspace.png)
 
 ## What you can monitor
 
@@ -38,8 +61,6 @@ These screenshots use the app's built-in demo data. Select any image to open it 
 | Order flow | Footprint splits aggressive buys and sells by time and price level. Delta/CVD tracks their difference, bubbles show trade time, price, and size, and volume profile shows where volume concentrates |
 | Market depth and liquidity heatmap | Current bids, asks, spread, and book imbalance, plus changes in resting liquidity and the midpoint over time |
 | Perpetual monitor | Open interest, funding, mark and index prices, and observed liquidation snapshots |
-
-Price-action rules distinguish intrabar candidates from close-confirmed events. Swing confirmation, zone tolerance, and breakout buffers are configurable, as are chart overlays. See the [development plan (Chinese)](docs/开发规划.md) for rule definitions and implementation details.
 
 ## Run from source
 

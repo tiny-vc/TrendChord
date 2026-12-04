@@ -4,6 +4,31 @@
 
 趋弦是用 Rust 和 GPUI 编写的原生桌面看盘软件，用于实时观察数字货币价格行为和订单流。支持币安现货和 USDT 永续公开行情，无需 API Key。
 
+[下载安装](#下载安装) · [三种实时布局](#三种实时布局) · [产品特点](#产品特点)
+
+## 三种实时布局
+
+三张主图取自同一个 BTC/USDT 现货工作区，数据来自币安实时行情。点击任意截图可查看大图。
+
+**订单流工作台** · 把价格图、成交量分布、盘口深度和结构事件摆在一起，观察关键价位附近的成交与挂单。
+
+[![订单流工作台，包含 BTC/USDT K 线、成交量分布、盘口深度和结构事件](docs/screenshots/trendchord-layout-order-flow.png)](docs/screenshots/trendchord-layout-order-flow.png)
+
+| 多周期对照 | 专注主图 |
+| --- | --- |
+| [![左侧 5 分钟 K 线、右侧 1 小时趋势背景和结构事件](docs/screenshots/trendchord-layout-multi-timeframe.png)](docs/screenshots/trendchord-layout-multi-timeframe.png) | [![铺满窗口的价格图，显示成交量、关键价位和市场状态带](docs/screenshots/trendchord-layout-focus.png)](docs/screenshots/trendchord-layout-focus.png) |
+| 用 1 小时图判断趋势背景，同时查看 5 分钟价格结构与事件。 | 给价格图留足空间，集中看 K 线、成交量、关键价位和市场状态。 |
+
+## 产品特点
+
+- **价格行为规则可追溯**。区分盘中越界和收盘确认，跟踪回测、突破失败与结构反转。点选事件可定位到对应 K 线，查看触发价、边界和判定依据。摆动确认、关键区容差和突破缓冲可调。
+- **多周期分析有上下文**。低周期图可叠加高周期关键区，并按摆动点、收盘突破或手选 K 线设置锚定 VWAP。相同市场和品种的图表可联动十字光标时间。
+- **成交和挂单分开观察**。足迹、Delta/CVD、气泡和成交量分布呈现实际成交的方向、规模和价位。盘口深度与热力图呈现当前挂单和观测到的历史变化，图上标明数据覆盖。
+- **原生多窗口工作台**。布局预设可作为起点，面板可拖拽分屏、调整大小或分离到新窗口。每个面板可跟随工作区品种或独立选对，应用会保存工作区和图表设置。
+- **实时事件驱动的声光提醒**。大额主动成交、盘口变化和结构事件有各自的图表动效。可以关闭动效或在 macOS 配置音效。重连补回的历史事件保持静默。
+
+规则依据和实现细节见[开发规划](docs/开发规划.md)。
+
 ## 下载安装
 
 在 [GitHub Releases](https://github.com/tiny-vc/TrendChord/releases) 的预览发布页展开 **Assets**，选择对应的文件。
@@ -15,11 +40,9 @@
 
 macOS 首次启动如果提示「无法验证开发者」或 Apple 无法检查应用，请确认文件来自本仓库的 Releases，并核对发布页的 SHA-256。确认后，先从「应用程序」尝试打开一次，再前往「系统设置 → 隐私与安全性 → 仍要打开」，按提示确认。这个入口只针对刚才尝试打开的应用。如果提示「App 已损坏」或「将损坏你的电脑」，请停止打开并检查下载和校验值。[Apple 官方说明](https://support.apple.com/zh-cn/102445)
 
-## 界面预览
+## 图表细节
 
-[![多图工作台，包含 K 线、成交足迹、盘口热力图和强平时间轴](docs/screenshots/trendchord-workspace.png)](docs/screenshots/trendchord-workspace.png)
-
-以下截图来自应用内置演示。点击任意图片可查看大图。
+以下为应用内置演示截图，便于查看各图表的读数和动效。
 
 | 价格行为与成交 | 订单流与永续 |
 | --- | --- |
@@ -27,7 +50,7 @@ macOS 首次启动如果提示「无法验证开发者」或 Apple 无法检查�
 | [![多根足迹柱按价档拆分主动买卖](docs/screenshots/trendchord-footprint.png)](docs/screenshots/trendchord-footprint.png)<br>**成交足迹** · 分价档的主动买卖与失衡 | [![成交量差柱与 CVD 曲线](docs/screenshots/trendchord-delta-cvd.png)](docs/screenshots/trendchord-delta-cvd.png)<br>**Delta/CVD** · 分期量差与累计曲线 |
 | [![成交气泡和大额主动卖出的红色扩散环](docs/screenshots/trendchord-trade-bubbles.png)](docs/screenshots/trendchord-trade-bubbles.png)<br>**成交气泡** · 成交方向、大小与大单动效 | [![持仓量、资金费率、标记价与强平时间轴](docs/screenshots/trendchord-perpetual-monitor.png)](docs/screenshots/trendchord-perpetual-monitor.png)<br>**永续监测** · 持仓量、资金费率与强平 |
 
-[观看 11 秒动效演示（MP4）](docs/screenshots/trendchord-motion-demo.mp4) · [查看币安实时行情截图](docs/screenshots/trendchord-liquidity-and-bubbles.png)
+[观看 11 秒动效演示（MP4）](docs/screenshots/trendchord-motion-demo.mp4) · [多图动效场景](docs/screenshots/trendchord-workspace.png)
 
 ## 能看什么
 
@@ -38,8 +61,6 @@ macOS 首次启动如果提示「无法验证开发者」或 Apple 无法检查�
 | 订单流 | 成交足迹按时间与价档拆分主动买卖，Delta/CVD 显示主动买卖量差，气泡图标出成交时间、价格和大小，成交量分布显示各价位的成交集中程度 |
 | 盘口深度与热力图 | 当前买卖盘、价差和挂单失衡，以及挂单随时间的变化和中间价轨迹 |
 | 永续监测 | 持仓量、资金费率、标记价、指数价和已观测强平快照 |
-
-价格行为规则区分盘中候选与收盘确认。可调整摆动确认、关键区容差和突破缓冲，图层也可以按图表开关。规则依据与实现细节见[开发规划](docs/开发规划.md)。
 
 ## 从源码运行
 

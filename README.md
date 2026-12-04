@@ -4,6 +4,17 @@
 
 趋弦是用 Rust 和 GPUI 编写的原生桌面看盘软件，用于实时观察数字货币价格行为和订单流。支持币安现货和 USDT 永续公开行情，无需 API Key。
 
+## 下载安装
+
+在 [GitHub Releases](https://github.com/tiny-vc/TrendChord/releases) 的预览发布页展开 **Assets**，选择对应的文件。
+
+| 平台 | 安装包 |
+| --- | --- |
+| Windows x64 | 下载 [Windows 安装程序](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.1/TrendChord-0.1.0-Windows-x64-Setup.exe)，双击按向导安装。安装后可从开始菜单启动。预览包未签名，尚未做实机验证，暂不提供音效。 |
+| macOS（Apple 芯片） | 下载 [macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.1/TrendChord-0.1.0-macOS-arm64-Preview.dmg)，打开后将 TrendChord 拖入「应用程序」。预览包尚未通过 Apple 公证。 |
+
+macOS 首次启动如果提示「无法验证开发者」或 Apple 无法检查应用，请确认文件来自本仓库的 Releases，并核对发布页的 SHA-256。确认后，先从「应用程序」尝试打开一次，再前往「系统设置 → 隐私与安全性 → 仍要打开」，按提示确认。这个入口只针对刚才尝试打开的应用。如果提示「App 已损坏」或「将损坏你的电脑」，请停止打开并检查下载和校验值。[Apple 官方说明](https://support.apple.com/zh-cn/102445)
+
 ## 界面预览
 
 [![多图工作台，包含 K 线、成交足迹、盘口热力图和强平时间轴](docs/screenshots/trendchord-workspace.png)](docs/screenshots/trendchord-workspace.png)
@@ -40,7 +51,7 @@ cd TrendChord
 cargo run --locked --features desktop --bin price-action-desktop
 ```
 
-Windows 和 Linux 的应用构建及界面仍待验证。原生音效目前由 macOS 提供。
+Windows x64 提供预览安装包。Linux 桌面版仍待验证。原生音效目前由 macOS 提供。
 
 ## 首次使用
 

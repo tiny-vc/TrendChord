@@ -4,6 +4,17 @@
 
 TrendChord is a native desktop workspace for live crypto price action and order-flow analysis, built with Rust and GPUI. It uses Binance Spot and USDT perpetual public market data without an API key.
 
+## Download and install
+
+Open the **Assets** section on the preview release page in [GitHub Releases](https://github.com/tiny-vc/TrendChord/releases) and choose the installer for your platform.
+
+| Platform | Installer |
+| --- | --- |
+| Windows x64 | Download [Windows Setup](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.1/TrendChord-0.1.0-Windows-x64-Setup.exe) and follow the wizard. Launch TrendChord from the Start menu. This preview is unsigned, has not been tested on a Windows device, and has no audio output. |
+| macOS (Apple silicon) | Download the [macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.1/TrendChord-0.1.0-macOS-arm64-Preview.dmg), open it, and drag TrendChord into Applications. This preview has not been notarized by Apple. |
+
+If macOS says it cannot verify the developer or check the app, confirm the file came from this repository's Releases page and check its SHA-256. After trying to launch TrendChord from Applications, go to **System Settings → Privacy & Security → Open Anyway** and confirm the app-specific prompt. If macOS says the app is damaged or will damage your computer, stop and check the download and checksum. [Apple Support](https://support.apple.com/en-us/102445)
+
 ## Screenshots
 
 [![Multi-chart workspace showing candles, footprint, liquidity heatmap, and the liquidation timeline](docs/screenshots/trendchord-workspace.png)](docs/screenshots/trendchord-workspace.png)
@@ -40,7 +51,7 @@ cd TrendChord
 cargo run --locked --features desktop --bin price-action-desktop
 ```
 
-Windows and Linux builds and UI still need validation. Native audio is currently available on macOS.
+Windows x64 has a preview installer. The Linux desktop app still needs validation. Native audio is currently available on macOS.
 
 ## Getting started
 

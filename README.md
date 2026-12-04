@@ -14,6 +14,8 @@ TrendChord is a native desktop workspace for live crypto price action and order-
 
 [查看带盘口热力图和气泡图的完整工作台 · Full workspace with liquidity heatmap and trade bubbles](docs/screenshots/trendchord-liquidity-and-bubbles.png)
 
+[观看 11 秒动效演示 · Watch the 11-second motion demo (MP4)](docs/screenshots/trendchord-motion-demo.mp4)。内置演示数据展示大单气泡扩散，以及 K 线、成交足迹、盘口热力图和强平时间轴同步更新。 The built-in demo shows large-trade pulses and synchronized updates across candles, footprint, liquidity heatmap, and liquidation timeline.
+
 ## 功能 · Features
 
 - 多周期价格图、摆动结构、关键价位、突破与回测事件、锚定 VWAP。 Multi-timeframe price charts, swings, key levels, breakout and retest events, and anchored VWAP.

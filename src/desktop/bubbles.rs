@@ -33,13 +33,13 @@ const DENSITY_CELL: f32 = 12.;
 
 fn bubble_style(weight: f64, neighbors: usize, large: bool) -> (f32, u8) {
     let congestion = neighbors.saturating_sub(2) as f32;
-    let radius = (weight.sqrt() as f32 * 2.2).clamp(1.7, if large { 10. } else { 7. });
+    let radius = weight.sqrt() as f32 * 2.2;
     if large {
-        (radius, 118)
+        (radius.clamp(1.7, 10.), 118)
     } else {
         (
-            (radius / (1. + congestion * 0.27).sqrt()).max(1.35),
-            (107. / (1. + congestion * 0.22).sqrt()).max(24.) as u8,
+            (radius.clamp(2.2, 7.) / (1. + congestion * 0.27).sqrt()).max(1.35),
+            (132. / (1. + congestion * 0.22).sqrt()).max(30.) as u8,
         )
     }
 }
@@ -710,6 +710,15 @@ pub(super) fn panel(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn small_bubbles_are_legible_in_open_space_and_shrink_in_clusters() {
+        assert_eq!(bubble_style(0.25, 1, false), (2.2, 132));
+        let (radius, opacity) = bubble_style(0.25, 24, false);
+        assert_eq!(radius, 1.35);
+        assert!(opacity < 66);
+        assert_eq!(bubble_style(0.25, 24, true), (1.7, 118));
+    }
 
     #[test]
     fn dense_bubbles_preserve_trades_and_reduce_only_ordinary_marks() {

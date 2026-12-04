@@ -25,7 +25,7 @@ All three screenshots show the same BTC/USDT Spot workspace on live Binance data
 - **Context across timeframes.** Project higher-timeframe key zones onto a shorter chart. Anchor VWAP to a swing, a close-confirmed breakout, or a candle you select. Charts for the same market and pair can share crosshair time.
 - **Executed trades and resting liquidity.** Use footprint, Delta/CVD, bubbles, and volume profile to inspect trade direction, size, and price. Use the order book and heatmap to inspect resting orders and observed changes over time. Charts indicate the available data coverage.
 - **Native multi-window workspace.** Start with a preset, then dock, resize, or detach panels. Each panel can follow the workspace pair or use its own. The app saves workspace and chart settings.
-- **Visual and audio cues from live events.** Large aggressive trades, order-book changes, and structure events have distinct chart effects. Effects can be disabled, and sound is configurable on macOS. Historical events restored after a reconnect remain silent.
+- **Visual and audio cues from live events.** Large aggressive trades, order-book changes, and structure events have distinct chart effects. Effects can be disabled. Windows and macOS offer configurable sound profiles, volume, and event toggles. Historical events restored after a reconnect remain silent.
 
 See the [development plan (Chinese)](docs/开发规划.md) for rule definitions and implementation details.
 
@@ -35,8 +35,8 @@ Open the **Assets** section on the preview release page in [GitHub Releases](htt
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | Download [Windows Setup](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.1/TrendChord-0.1.0-Windows-x64-Setup.exe) and follow the wizard. Launch TrendChord from the Start menu. This preview is unsigned, has not been tested on a Windows device, and has no audio output. |
-| macOS (Apple silicon) | Download the [macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.1/TrendChord-0.1.0-macOS-arm64-Preview.dmg), open it, and drag TrendChord into Applications. This preview has not been notarized by Apple. |
+| Windows x64 | Download [Windows Setup](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-Windows-x64-Setup.exe) and follow the wizard. Launch TrendChord from the Start menu. This preview is unsigned. Installation and main-window launch were verified in Windows. |
+| macOS (Apple silicon) | Download the [macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-macOS-arm64-Preview.dmg), open it, and drag TrendChord into Applications. This preview has not been notarized by Apple. |
 
 If macOS says it cannot verify the developer or check the app, confirm the file came from this repository's Releases page and check its SHA-256. After trying to launch TrendChord from Applications, go to **System Settings → Privacy & Security → Open Anyway** and confirm the app-specific prompt. If macOS says the app is damaged or will damage your computer, stop and check the download and checksum. [Apple Support](https://support.apple.com/en-us/102445)
 
@@ -72,7 +72,7 @@ cd TrendChord
 cargo run --locked --features desktop --bin price-action-desktop
 ```
 
-Windows x64 has a preview installer. The Linux desktop app still needs validation. Native audio is currently available on macOS.
+Windows x64 has a preview installer. The Linux desktop app still needs validation. Native audio is available on Windows and macOS.
 
 ## Getting started
 
@@ -80,7 +80,7 @@ Windows x64 has a preview installer. The Linux desktop app still needs validatio
 2. Choose **Order flow workspace**, **Multi-timeframe**, or **Price chart focus** from **Layout**. Add views from **Panels**, drag panel headers to move them, and drag dividers to resize them. Use **⋯ → Detach to new window** to give a panel its own window.
 3. Hover over the price chart for crosshair readouts, drag to pan, and scroll to zoom. Select **Go live** to return to the latest bar after browsing history. Panels for the same market and pair can share the crosshair time.
 4. Use the order-flow selector to switch between footprint, volume delta, trade bubbles, and volume profile. The order-book selector switches between market depth and its historical heatmap.
-5. Switch the app between English and Simplified Chinese in **Settings → General → Language**. The change applies to open windows immediately and is saved. Use **Settings → Motion → Open effects demo** to try the built-in scenarios.
+5. Switch the app between English and Simplified Chinese in **Settings → General → Language**. The change applies to open windows immediately and is saved. Use **Settings → Motion → Open effects demo** to try the built-in scenarios. Choose an alert sound in **Settings → Sound** and select **Preview sound** to hear it.
 
 ## Market data coverage and local storage
 

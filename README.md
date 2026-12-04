@@ -31,14 +31,17 @@
 
 ## 下载安装
 
-在 [GitHub Releases](https://github.com/tiny-vc/TrendChord/releases) 的预览发布页展开 **Assets**，选择对应的文件。
+### Windows x64
 
-| 平台 | 安装包 |
-| --- | --- |
-| Windows x64 | 下载 [Windows 安装程序](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-Windows-x64-Setup.exe)，双击按向导安装。安装后可从开始菜单启动。预览包未签名。已在 Windows 环境验证可安装并打开主窗口。 |
-| macOS（Apple 芯片） | 下载 [macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-macOS-arm64-Preview.dmg)，打开后将 TrendChord 拖入「应用程序」。预览包尚未通过 Apple 公证。 |
+运行安装程序，按向导安装到当前用户，再从「开始」菜单打开 TrendChord。预览包未签名，已在 GitHub 的 Windows 环境验证安装和主窗口启动。[下载 Windows 安装程序](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-Windows-x64-Setup.exe) · [启动验证记录](https://github.com/tiny-vc/TrendChord/actions/runs/47308122114)
 
-macOS 首次启动如果提示「无法验证开发者」或 Apple 无法检查应用，请确认文件来自本仓库的 Releases，并核对发布页的 SHA-256。确认后，先从「应用程序」尝试打开一次，再前往「系统设置 → 隐私与安全性 → 仍要打开」，按提示确认。这个入口只针对刚才尝试打开的应用。如果提示「App 已损坏」或「将损坏你的电脑」，请停止打开并检查下载和校验值。[Apple 官方说明](https://support.apple.com/zh-cn/102445)
+### macOS（Apple 芯片）
+
+打开 DMG，把 TrendChord 拖入「应用程序」。预览包尚未通过 Apple 公证。[下载 macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-macOS-arm64-Preview.dmg)
+
+首次启动如果提示「无法验证开发者」或 Apple 无法检查应用，请确认下载来源并核对 SHA-256。先从「应用程序」尝试打开一次，再前往「系统设置 → 隐私与安全性 → 仍要打开」，按提示确认。若提示「App 已损坏」或「将损坏你的电脑」，请停止打开并核对下载文件。[Apple 官方说明](https://support.apple.com/zh-cn/102445)
+
+[发布页和 SHA-256 校验文件](https://github.com/tiny-vc/TrendChord/releases/tag/v0.1.0-preview.2)
 
 ## 图表细节
 
@@ -64,7 +67,12 @@ macOS 首次启动如果提示「无法验证开发者」或 Apple 无法检查�
 
 ## 从源码运行
 
-桌面版已在 **macOS** 验证。准备当前稳定版 Rust 和 Xcode 工具链，然后运行：
+构建工具因平台而异。
+
+- **Windows x64** 使用稳定版 Rust 的 `x86_64-pc-windows-msvc` 工具链、Visual Studio Build Tools 的「使用 C++ 的桌面开发」工作负载和 Windows SDK。发布构建用 SDK 的 `fxc.exe` 编译 GPUI 着色器。[Rust MSVC 安装说明](https://rust-lang.github.io/rustup/installation/windows-msvc.html) · [Windows 打包工作流](.github/workflows/windows-package.yml)
+- **macOS** 使用当前稳定版 Rust 和 Xcode 工具链。
+
+装好对应的工具链后，可从源码启动桌面版。
 
 ```sh
 git clone https://github.com/tiny-vc/TrendChord.git
@@ -72,7 +80,7 @@ cd TrendChord
 cargo run --locked --features desktop --bin price-action-desktop
 ```
 
-Windows x64 提供预览安装包。Linux 桌面版仍待验证。Windows 和 macOS 提供原生音效。
+Linux 桌面版仍待验证。
 
 ## 首次使用
 
@@ -80,13 +88,15 @@ Windows x64 提供预览安装包。Linux 桌面版仍待验证。Windows 和 ma
 2. 从「布局」选择订单流工作台、多周期对照或专注主图。「面板」可添加视图，拖动标题栏重排，拖动分隔条调整大小。面板的「⋯ → 分离到新窗口」可以单独打开该面板。
 3. 在价格图上悬停读取十字光标，拖动平移，滚动缩放。浏览历史后可点「回到最新」。同一市场和品种的面板可联动十字光标时间，也可在面板设置中关闭。
 4. 在订单流下拉菜单切换成交足迹、成交量差、成交气泡或成交量分布。在盘口下拉菜单切换买卖深度或历史热力图。
-5. 在「全局设置 → 常规 → 界面语言」选择简体中文或英文。语言即时应用到已打开的窗口并保存。在「全局设置 → 动效 → 打开声光演示」可以用内置数据体验不同场景。在「全局设置 → 声音」选择音色后可点击「试听」。
+5. 在「全局设置 → 常规 → 界面语言」选择简体中文或英文。语言即时应用到已打开的窗口并保存。在「全局设置 → 动效 → 打开声光演示」可以用内置数据体验不同场景。
+
+**Windows 和 macOS 的提示音**默认静音。打开「全局设置 → 声音」，选择「清脆」或「脉冲」，调高音量后点击「试听」。同一页可分别开关结构事件、大额成交、订单流信号和强平提示。如果试听没有声音，检查应用音量和系统当前输出设备。
 
 ## 行情覆盖与本地数据
 
 - 实时行情需要能访问币安公开接口。连接中断或正在补齐数据时，界面会显示相应状态。
 - 足迹、CVD、气泡和热力图的历史取决于已观测数据及可恢复的缓存。图表会显示覆盖范围或空档。强平视图依据币安推送的快照统计已观测规模。
-- macOS 将偏好、工作区、画线和有上限的行情缓存保存在 `~/Library/Application Support/TrendChord/`。
+- 偏好、工作区、画线和有上限的行情缓存保存在本机。Windows 默认使用 `%APPDATA%\TrendChord`，macOS 使用 `~/Library/Application Support/TrendChord/`。
 
 ## 开发与反馈
 

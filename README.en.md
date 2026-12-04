@@ -31,14 +31,17 @@ See the [development plan (Chinese)](docs/开发规划.md) for rule definitions 
 
 ## Download and install
 
-Open the **Assets** section on the preview release page in [GitHub Releases](https://github.com/tiny-vc/TrendChord/releases) and choose the installer for your platform.
+### Windows x64
 
-| Platform | Installer |
-| --- | --- |
-| Windows x64 | Download [Windows Setup](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-Windows-x64-Setup.exe) and follow the wizard. Launch TrendChord from the Start menu. This preview is unsigned. Installation and main-window launch were verified in Windows. |
-| macOS (Apple silicon) | Download the [macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-macOS-arm64-Preview.dmg), open it, and drag TrendChord into Applications. This preview has not been notarized by Apple. |
+Run the installer for your user account, then open TrendChord from the Start menu. This preview is unsigned. Installation and main-window launch were verified on a hosted Windows runner. [Download Windows Setup](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-Windows-x64-Setup.exe) · [Launch verification](https://github.com/tiny-vc/TrendChord/actions/runs/47308122114)
 
-If macOS says it cannot verify the developer or check the app, confirm the file came from this repository's Releases page and check its SHA-256. After trying to launch TrendChord from Applications, go to **System Settings → Privacy & Security → Open Anyway** and confirm the app-specific prompt. If macOS says the app is damaged or will damage your computer, stop and check the download and checksum. [Apple Support](https://support.apple.com/en-us/102445)
+### macOS (Apple silicon)
+
+Open the DMG and drag TrendChord into Applications. This preview has not been notarized by Apple. [Download the macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-macOS-arm64-Preview.dmg)
+
+If macOS cannot verify the developer or check the app, verify the source and SHA-256 of your download. Try opening TrendChord from Applications, then go to **System Settings → Privacy & Security → Open Anyway** and confirm. If macOS reports that the app is damaged or will damage your computer, stop and check the downloaded file. [Apple Support](https://support.apple.com/en-us/102445)
+
+[Release notes and SHA-256 checksums](https://github.com/tiny-vc/TrendChord/releases/tag/v0.1.0-preview.2)
 
 ## Chart close-ups
 
@@ -64,7 +67,12 @@ These examples use the app's built-in demo data to show chart readouts and effec
 
 ## Run from source
 
-The desktop app has been verified on **macOS**. With current stable Rust and the Xcode developer tools installed, run:
+The build prerequisites depend on your platform.
+
+- **Windows x64** uses stable Rust for `x86_64-pc-windows-msvc`, Visual Studio Build Tools with the **Desktop development with C++** workload, and the Windows SDK. Release builds compile GPUI shaders with the SDK's `fxc.exe`. [Rust MSVC setup](https://rust-lang.github.io/rustup/installation/windows-msvc.html) · [Windows packaging workflow](.github/workflows/windows-package.yml)
+- **macOS** uses current stable Rust and the Xcode developer tools.
+
+Once your toolchain is ready, launch the desktop app from source.
 
 ```sh
 git clone https://github.com/tiny-vc/TrendChord.git
@@ -72,7 +80,7 @@ cd TrendChord
 cargo run --locked --features desktop --bin price-action-desktop
 ```
 
-Windows x64 has a preview installer. The Linux desktop app still needs validation. Native audio is available on Windows and macOS.
+The Linux desktop app still needs validation.
 
 ## Getting started
 
@@ -80,13 +88,15 @@ Windows x64 has a preview installer. The Linux desktop app still needs validatio
 2. Choose **Order flow workspace**, **Multi-timeframe**, or **Price chart focus** from **Layout**. Add views from **Panels**, drag panel headers to move them, and drag dividers to resize them. Use **⋯ → Detach to new window** to give a panel its own window.
 3. Hover over the price chart for crosshair readouts, drag to pan, and scroll to zoom. Select **Go live** to return to the latest bar after browsing history. Panels for the same market and pair can share the crosshair time.
 4. Use the order-flow selector to switch between footprint, volume delta, trade bubbles, and volume profile. The order-book selector switches between market depth and its historical heatmap.
-5. Switch the app between English and Simplified Chinese in **Settings → General → Language**. The change applies to open windows immediately and is saved. Use **Settings → Motion → Open effects demo** to try the built-in scenarios. Choose an alert sound in **Settings → Sound** and select **Preview sound** to hear it.
+5. Switch the app between English and Simplified Chinese in **Settings → General → Language**. The change applies to open windows immediately and is saved. Use **Settings → Motion → Open effects demo** to try the built-in scenarios.
+
+**Alert sounds on Windows and macOS** start muted. In **Settings → Sound**, choose **Glass** or **Pulse**, set the volume, and select **Preview sound**. The same panel has separate toggles for structure events, large trades, order-flow signals, and liquidations. If the preview is silent, check the app volume and your system audio output.
 
 ## Market data coverage and local storage
 
 - Live feeds require access to Binance's public endpoints. The workspace shows connection and backfill status when a feed is interrupted.
 - Historical coverage for footprint, CVD, bubbles, and heatmaps depends on observed data and recoverable cache. Charts show coverage or gaps. Liquidation totals reflect snapshots received from Binance.
-- On macOS, preferences, workspaces, drawings, and a bounded market cache are stored under `~/Library/Application Support/TrendChord/`.
+- Preferences, workspaces, drawings, and a bounded market cache are stored locally. Windows defaults to `%APPDATA%\TrendChord`. macOS uses `~/Library/Application Support/TrendChord/`.
 
 ## Development and feedback
 

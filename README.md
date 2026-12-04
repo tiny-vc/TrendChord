@@ -6,12 +6,17 @@
 
 ## 界面预览
 
-![订单流工作台，包含 K 线、成交足迹、盘口深度和结构事件](docs/screenshots/trendchord-workspace.png)
+[![多图工作台，包含 K 线、成交足迹、盘口热力图和强平时间轴](docs/screenshots/trendchord-workspace.png)](docs/screenshots/trendchord-workspace.png)
 
-![成交气泡近景，红色扩散环标记一笔大额主动卖出](docs/screenshots/trendchord-trade-bubbles.png)
+以下截图来自应用内置演示。点击任意图片可查看大图。
 
-- [查看盘口热力图和气泡图同屏截图](docs/screenshots/trendchord-liquidity-and-bubbles.png)
-- [观看 11 秒动效演示（MP4）](docs/screenshots/trendchord-motion-demo.mp4)。内置演示数据展示大单气泡扩散，以及 K 线、成交足迹、盘口热力图和强平时间轴同步更新。
+| 价格行为与成交 | 订单流与永续 |
+| --- | --- |
+| [![K 线、区间边界和突破失败事件](docs/screenshots/trendchord-structure-events.png)](docs/screenshots/trendchord-structure-events.png)<br>**结构事件** · 区间、突破失败与事件时间轴 | [![挂单热力色带、中间价和卖盘变化动效](docs/screenshots/trendchord-liquidity-heatmap.png)](docs/screenshots/trendchord-liquidity-heatmap.png)<br>**盘口热力图** · 流动性色带与中间价 |
+| [![多根足迹柱按价档拆分主动买卖](docs/screenshots/trendchord-footprint.png)](docs/screenshots/trendchord-footprint.png)<br>**成交足迹** · 分价档的主动买卖与失衡 | [![成交量差柱与 CVD 曲线](docs/screenshots/trendchord-delta-cvd.png)](docs/screenshots/trendchord-delta-cvd.png)<br>**Delta/CVD** · 分期量差与累计曲线 |
+| [![成交气泡和大额主动卖出的红色扩散环](docs/screenshots/trendchord-trade-bubbles.png)](docs/screenshots/trendchord-trade-bubbles.png)<br>**成交气泡** · 成交方向、大小与大单动效 | [![持仓量、资金费率、标记价与强平时间轴](docs/screenshots/trendchord-perpetual-monitor.png)](docs/screenshots/trendchord-perpetual-monitor.png)<br>**永续监测** · 持仓量、资金费率与强平 |
+
+[观看 11 秒动效演示（MP4）](docs/screenshots/trendchord-motion-demo.mp4) · [查看币安实时行情截图](docs/screenshots/trendchord-liquidity-and-bubbles.png)
 
 ## 能看什么
 

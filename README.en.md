@@ -6,12 +6,17 @@ TrendChord is a native desktop workspace for live crypto price action and order-
 
 ## Screenshots
 
-![Order-flow workspace showing candles, footprint, market depth, and structure events](docs/screenshots/trendchord-workspace.png)
+[![Multi-chart workspace showing candles, footprint, liquidity heatmap, and the liquidation timeline](docs/screenshots/trendchord-workspace.png)](docs/screenshots/trendchord-workspace.png)
 
-![Trade bubble close-up with a red pulse marking a large aggressive sell](docs/screenshots/trendchord-trade-bubbles.png)
+These screenshots use the app's built-in demo data. Select any image to open it at full size.
 
-- [View the liquidity heatmap and trade bubbles in the same workspace](docs/screenshots/trendchord-liquidity-and-bubbles.png)
-- [Watch the 11-second motion demo (MP4)](docs/screenshots/trendchord-motion-demo.mp4). The built-in demo shows trade pulses and synchronized updates across the candle chart, footprint, liquidity heatmap, and liquidation timeline.
+| Price action and trades | Order flow and perpetuals |
+| --- | --- |
+| [![Candles, range boundaries, and a failed breakout event](docs/screenshots/trendchord-structure-events.png)](docs/screenshots/trendchord-structure-events.png)<br>**Structure events** · Range, failed breakout, and event timeline | [![Liquidity bands, midpoint, and a pulse marking a change to the ask book](docs/screenshots/trendchord-liquidity-heatmap.png)](docs/screenshots/trendchord-liquidity-heatmap.png)<br>**Liquidity heatmap** · Resting liquidity and midpoint |
+| [![Footprint columns splitting aggressive buy and sell volumes by price level](docs/screenshots/trendchord-footprint.png)](docs/screenshots/trendchord-footprint.png)<br>**Footprint** · Aggressor volumes and price-level imbalances | [![Volume delta bars and CVD line](docs/screenshots/trendchord-delta-cvd.png)](docs/screenshots/trendchord-delta-cvd.png)<br>**Delta/CVD** · Per-period delta and cumulative line |
+| [![Trade bubbles with a red pulse marking a large aggressive sell](docs/screenshots/trendchord-trade-bubbles.png)](docs/screenshots/trendchord-trade-bubbles.png)<br>**Trade bubbles** · Trade direction, size, and large-trade pulse | [![Open interest, funding, mark price, and the liquidation timeline](docs/screenshots/trendchord-perpetual-monitor.png)](docs/screenshots/trendchord-perpetual-monitor.png)<br>**Perpetual monitor** · Open interest, funding, and liquidations |
+
+[Watch the 11-second motion demo (MP4)](docs/screenshots/trendchord-motion-demo.mp4) · [View a live Binance screenshot](docs/screenshots/trendchord-liquidity-and-bubbles.png)
 
 ## What you can monitor
 

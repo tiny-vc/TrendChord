@@ -174,7 +174,10 @@ impl Preferences {
 pub(super) fn config_file(name: &str) -> Option<PathBuf> {
     #[cfg(target_os = "macos")]
     let base = PathBuf::from(std::env::var_os("HOME")?).join("Library/Application Support");
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "windows")]
+    let base =
+        PathBuf::from(std::env::var_os("APPDATA").or_else(|| std::env::var_os("LOCALAPPDATA"))?);
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     let base = std::env::var_os("XDG_CONFIG_HOME")
         .map(PathBuf::from)
         .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".config")))?;

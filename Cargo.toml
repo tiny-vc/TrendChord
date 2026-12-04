@@ -1,0 +1,32 @@
+[package]
+name = "price-action"
+version = "0.1.0"
+edition = "2024"
+description = "A desktop workspace for real-time crypto price action and order-flow analysis"
+repository = "https://github.com/tiny-vc/TrendChord"
+license = "MIT"
+
+[dependencies]
+gpui = { version = "=0.2.2", features = ["runtime_shaders"], optional = true }
+
+async-channel = { version = "2", optional = true }
+futures-util = { version = "0.3", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+time = { version = "0.3", optional = true }
+tokio = { version = "1", features = ["rt", "net", "time"], optional = true }
+tokio-tungstenite = { version = "0.28", features = ["rustls-tls-native-roots"], optional = true }
+zed-reqwest = { version = "0.12.15-zed", default-features = false, features = ["rustls-tls-native-roots"], optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "0.6", optional = true }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSAppearance", "NSApplication", "NSResponder", "NSSound", "std"], optional = true }
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSString", "std"], optional = true }
+
+[features]
+desktop = ["dep:gpui", "dep:async-channel", "dep:futures-util", "dep:serde", "dep:serde_json", "dep:time", "dep:tokio", "dep:tokio-tungstenite", "dep:zed-reqwest", "dep:objc2", "dep:objc2-app-kit", "dep:objc2-foundation"]
+
+[[bin]]
+name = "price-action-desktop"
+path = "src/desktop/main.rs"
+required-features = ["desktop"]

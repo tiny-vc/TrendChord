@@ -1,0 +1,14 @@
+/target/
+/.env
+/.env.*
+/.DS_Store
+**/.DS_Store
+*.dmg
+*.pkg
+*.app/
+*.p12
+*.pfx
+*.key
+*.pem
+*.mobileprovision
+*.provisionprofile

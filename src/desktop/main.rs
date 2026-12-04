@@ -105,6 +105,7 @@ fn product_title() -> &'static str {
     tr!("趋弦 · TrendChord", "TrendChord")
 }
 const LOGO: &[u8] = include_bytes!("../../assets/trendchord-logo.png");
+const PROJECT_URL: &str = env!("CARGO_PKG_REPOSITORY");
 
 fn logo(size: f32) -> gpui::Img {
     static IMAGE: OnceLock<Arc<Image>> = OnceLock::new();
@@ -1179,6 +1180,7 @@ enum GlobalPage {
     Motion,
     Sound,
     Alerts,
+    About,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -5663,6 +5665,59 @@ impl Terminal {
                     .on_click(cx.listener(|this, _, window, cx| this.open_preview(window, cx))),
                 ),
             GlobalPage::Alerts => self.structure_watch_settings(cx),
+            GlobalPage::About => {
+                div()
+                    .px_4()
+                    .py_3()
+                    .flex()
+                    .flex_col()
+                    .gap_3()
+                    .child(
+                        div()
+                            .flex()
+                            .flex_wrap()
+                            .gap_3()
+                            .text_size(px(12.))
+                            .text_color(rgb(MUTED))
+                            .child(tr_format!(
+                                "版本 {}",
+                                "Version {}",
+                                env!("CARGO_PKG_VERSION")
+                            ))
+                            .child(tr_format!(
+                                "{} 许可证",
+                                "{} License",
+                                env!("CARGO_PKG_LICENSE")
+                            )),
+                    )
+                    .child(div().text_size(px(13.)).child(tr!(
+                        "用于实时观察数字货币价格行为和订单流的桌面工作台。",
+                        "A desktop workspace for live crypto price action and order-flow analysis."
+                    )))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_wrap()
+                            .items_center()
+                            .gap_2()
+                            .child(
+                                command_icon(
+                                    "about-github",
+                                    tr!("GitHub 项目", "GitHub project"),
+                                    Icon::Link,
+                                )
+                                .tab_index(0)
+                                .rounded_sm()
+                                .bg(rgb(theme::SELECTED))
+                                .text_color(rgb(ICE))
+                                .focus(|style| style.bg(rgb(theme::HOVER)))
+                                .on_click(|_, _, cx| cx.open_url(PROJECT_URL)),
+                            )
+                            .child(div().text_size(px(11.)).text_color(rgb(MUTED)).child(
+                                PROJECT_URL.strip_prefix("https://").unwrap_or(PROJECT_URL),
+                            )),
+                    )
+            }
             GlobalPage::Sound => {
                 let mut content = div().child(strip(tr!("提示音音色", "Alert sound"), ""));
                 for (i, audio) in [Audio::Muted, Audio::Glass, Audio::Pulse]
@@ -6198,6 +6253,9 @@ impl Terminal {
                 },
                 450.,
             ),
+            Menu::Settings(GlobalPage::About) => {
+                (tr!("关于趋弦", "About TrendChord").to_string(), "", 310.)
+            }
             _ => (
                 tr!("全局设置", "Settings").to_string(),
                 tr!("应用于所有工作台窗口", "All workspace windows"),
@@ -6226,6 +6284,7 @@ impl Terminal {
             .read(cx)
             .clone();
         let footer_label = match menu {
+            Menu::Settings(GlobalPage::About) => "",
             Menu::Settings(_) if self.session.read(cx).settings_write_failed => {
                 tr!(
                     "保存失败 · 更改仅在本次运行有效",
@@ -6317,14 +6376,30 @@ impl Terminal {
                             .px_4()
                             .flex()
                             .items_center()
+                            .gap_2()
                             .border_t(px(1.))
                             .border_color(rgb(EDGE))
                             .child(
                                 div()
                                     .flex_1()
+                                    .min_w(px(0.))
                                     .text_size(px(11.))
                                     .text_color(rgb(MUTED))
                                     .child(footer_label),
+                            )
+                            .when(
+                                matches!(menu, Menu::Settings(page) if page != GlobalPage::About),
+                                |footer| {
+                                    footer.child(
+                                        command("settings-about", tr!("关于", "About"))
+                                            .tab_index(0)
+                                            .focus(|style| style.bg(rgb(theme::HOVER)))
+                                            .on_click(cx.listener(|this, _, _, cx| {
+                                                this.menu = Some(Menu::Settings(GlobalPage::About));
+                                                cx.notify();
+                                            })),
+                                    )
+                                },
                             )
                             .child(
                                 div()

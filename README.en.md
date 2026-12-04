@@ -93,6 +93,8 @@ The Linux desktop app still needs validation.
 
 **Alert sounds on Windows and macOS** start muted. In **Settings → Sound**, choose **Glass** or **Pulse**, set the volume, and select **Preview sound**. The same panel has separate toggles for structure events, large trades, order-flow signals, and liquidations. If the preview is silent, check the app volume and your system audio output.
 
+Select **About** at the bottom of **Settings** to see the app version and license and open the GitHub project.
+
 ## Market data coverage and local storage
 
 - Live feeds require access to Binance's public endpoints. The workspace shows connection and backfill status when a feed is interrupted.

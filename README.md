@@ -4,6 +4,16 @@
 
 TrendChord is a native desktop workspace for live crypto price action and order-flow analysis, built with Rust and GPUI. It uses public Binance Spot and USDT perpetual market data without API keys. The interface is available in Simplified Chinese and English.
 
+## 界面预览 · Screenshots
+
+![订单流工作台，含 K 线、成交足迹、盘口深度和结构事件。 Order-flow workspace with candles, footprint, market depth, and structure events.](docs/screenshots/trendchord-workspace.png)
+
+成交气泡近景。红色扩散环标出一笔较大的主动卖出。 Close-up of trade bubbles. The red pulse highlights a large aggressive sell.
+
+![成交气泡图中的大额卖出动效。 Large sell pulse on the trade bubble chart.](docs/screenshots/trendchord-trade-bubbles.png)
+
+[查看带盘口热力图和气泡图的完整工作台 · Full workspace with liquidity heatmap and trade bubbles](docs/screenshots/trendchord-liquidity-and-bubbles.png)
+
 ## 功能 · Features
 
 - 多周期价格图、摆动结构、关键价位、突破与回测事件、锚定 VWAP。 Multi-timeframe price charts, swings, key levels, breakout and retest events, and anchored VWAP.

@@ -109,4 +109,6 @@ cargo test --locked --features desktop
 
 欢迎在 [GitHub Issues](https://github.com/tiny-vc/TrendChord/issues) 提交问题或功能建议。反馈图表问题时，附上系统版本、市场、交易对、周期和复现步骤。
 
+项目联系邮箱为 [1467503496@qq.com](mailto:1467503496@qq.com)。
+
 [开发规划](docs/开发规划.md) · [MIT 许可证](LICENSE)

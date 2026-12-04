@@ -106,6 +106,7 @@ fn product_title() -> &'static str {
 }
 const LOGO: &[u8] = include_bytes!("../../assets/trendchord-logo.png");
 const PROJECT_URL: &str = env!("CARGO_PKG_REPOSITORY");
+const CONTACT_EMAIL: &str = "1467503496@qq.com";
 
 fn logo(size: f32) -> gpui::Img {
     static IMAGE: OnceLock<Arc<Image>> = OnceLock::new();
@@ -5716,6 +5717,35 @@ impl Terminal {
                             .child(div().text_size(px(11.)).text_color(rgb(MUTED)).child(
                                 PROJECT_URL.strip_prefix("https://").unwrap_or(PROJECT_URL),
                             )),
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .flex_wrap()
+                            .items_center()
+                            .gap_2()
+                            .text_size(px(12.))
+                            .child(
+                                div()
+                                    .text_color(rgb(MUTED))
+                                    .child(tr!("联系邮箱", "Contact email")),
+                            )
+                            .child(
+                                div()
+                                    .id("about-contact")
+                                    .tab_index(0)
+                                    .rounded_sm()
+                                    .py_1()
+                                    .px_1()
+                                    .text_color(rgb(ICE))
+                                    .cursor_pointer()
+                                    .focus(|style| style.bg(rgb(theme::HOVER)))
+                                    .hover(|style| style.bg(rgb(theme::HOVER)))
+                                    .child(CONTACT_EMAIL)
+                                    .on_click(|_, _, cx| {
+                                        cx.open_url(&format!("mailto:{CONTACT_EMAIL}"));
+                                    }),
+                            ),
                     )
             }
             GlobalPage::Sound => {

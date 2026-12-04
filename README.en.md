@@ -109,4 +109,6 @@ cargo test --locked --features desktop
 
 Use [GitHub Issues](https://github.com/tiny-vc/TrendChord/issues) for bugs and feature requests. For a chart issue, include your OS version, market, trading pair, timeframe, and steps to reproduce it.
 
+For project inquiries, email [1467503496@qq.com](mailto:1467503496@qq.com).
+
 [Development plan (Chinese)](docs/开发规划.md) · [MIT License](LICENSE)

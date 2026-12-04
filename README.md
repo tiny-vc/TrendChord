@@ -33,15 +33,15 @@
 
 ### Windows x64
 
-运行安装程序，按向导安装到当前用户，再从「开始」菜单打开 TrendChord。预览包未签名，已在 GitHub 的 Windows 环境验证安装和主窗口启动。[下载 Windows 安装程序](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-Windows-x64-Setup.exe) · [启动验证记录](https://github.com/tiny-vc/TrendChord/actions/runs/47308122114)
+运行安装程序，按向导安装到当前用户，再从「开始」菜单打开 TrendChord。预览包未签名，已在 GitHub 的 Windows 环境验证安装和主窗口启动。[下载 Windows 安装程序](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.3/TrendChord-0.1.0-Windows-x64-Setup.exe) · [启动验证记录](https://github.com/tiny-vc/TrendChord/actions/runs/47314124639)
 
 ### macOS（Apple 芯片）
 
-打开 DMG，把 TrendChord 拖入「应用程序」。预览包尚未通过 Apple 公证。[下载 macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-macOS-arm64-Preview.dmg)
+打开 DMG，把 TrendChord 拖入「应用程序」。预览包尚未通过 Apple 公证。[下载 macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.3/TrendChord-0.1.0-macOS-arm64-Preview.dmg)
 
 首次启动如果提示「无法验证开发者」或 Apple 无法检查应用，请确认下载来源并核对 SHA-256。先从「应用程序」尝试打开一次，再前往「系统设置 → 隐私与安全性 → 仍要打开」，按提示确认。若提示「App 已损坏」或「将损坏你的电脑」，请停止打开并核对下载文件。[Apple 官方说明](https://support.apple.com/zh-cn/102445)
 
-[发布页和 SHA-256 校验文件](https://github.com/tiny-vc/TrendChord/releases/tag/v0.1.0-preview.2)
+[发布页和 SHA-256 校验文件](https://github.com/tiny-vc/TrendChord/releases/tag/v0.1.0-preview.3)
 
 ## 图表细节
 

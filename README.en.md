@@ -33,15 +33,15 @@ See the [development plan (Chinese)](docs/开发规划.md) for rule definitions 
 
 ### Windows x64
 
-Run the installer for your user account, then open TrendChord from the Start menu. This preview is unsigned. Installation and main-window launch were verified on a hosted Windows runner. [Download Windows Setup](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-Windows-x64-Setup.exe) · [Launch verification](https://github.com/tiny-vc/TrendChord/actions/runs/47308122114)
+Run the installer for your user account, then open TrendChord from the Start menu. This preview is unsigned. Installation and main-window launch were verified on a hosted Windows runner. [Download Windows Setup](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.3/TrendChord-0.1.0-Windows-x64-Setup.exe) · [Launch verification](https://github.com/tiny-vc/TrendChord/actions/runs/47314124639)
 
 ### macOS (Apple silicon)
 
-Open the DMG and drag TrendChord into Applications. This preview has not been notarized by Apple. [Download the macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.2/TrendChord-0.1.0-macOS-arm64-Preview.dmg)
+Open the DMG and drag TrendChord into Applications. This preview has not been notarized by Apple. [Download the macOS DMG](https://github.com/tiny-vc/TrendChord/releases/download/v0.1.0-preview.3/TrendChord-0.1.0-macOS-arm64-Preview.dmg)
 
 If macOS cannot verify the developer or check the app, verify the source and SHA-256 of your download. Try opening TrendChord from Applications, then go to **System Settings → Privacy & Security → Open Anyway** and confirm. If macOS reports that the app is damaged or will damage your computer, stop and check the downloaded file. [Apple Support](https://support.apple.com/en-us/102445)
 
-[Release notes and SHA-256 checksums](https://github.com/tiny-vc/TrendChord/releases/tag/v0.1.0-preview.2)
+[Release notes and SHA-256 checksums](https://github.com/tiny-vc/TrendChord/releases/tag/v0.1.0-preview.3)
 
 ## Chart close-ups
 

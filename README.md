@@ -45,13 +45,14 @@
 
 ## 图表细节
 
-以下为应用内置演示截图，便于查看各图表的读数和动效。
+点击任意内置演示截图可查看大图。在应用里，可从「订单流」面板右上角切换足迹、成交量差、气泡和成交量分布。从「面板 → 订单流信号」可查看背离等事件的证据。
 
 | 价格行为与成交 | 订单流与永续 |
 | --- | --- |
-| [![K 线、区间边界和突破失败事件](docs/screenshots/trendchord-structure-events.png)](docs/screenshots/trendchord-structure-events.png)<br>**结构事件** · 区间、突破失败与事件时间轴 | [![挂单热力色带、中间价和卖盘变化动效](docs/screenshots/trendchord-liquidity-heatmap.png)](docs/screenshots/trendchord-liquidity-heatmap.png)<br>**盘口热力图** · 流动性色带与中间价 |
-| [![多根足迹柱按价档拆分主动买卖](docs/screenshots/trendchord-footprint.png)](docs/screenshots/trendchord-footprint.png)<br>**成交足迹** · 分价档的主动买卖与失衡 | [![成交量差柱与 CVD 曲线](docs/screenshots/trendchord-delta-cvd.png)](docs/screenshots/trendchord-delta-cvd.png)<br>**Delta/CVD** · 分期量差与累计曲线 |
-| [![成交气泡和大额主动卖出的红色扩散环](docs/screenshots/trendchord-trade-bubbles.png)](docs/screenshots/trendchord-trade-bubbles.png)<br>**成交气泡** · 成交方向、大小与大单动效 | [![持仓量、资金费率、标记价与强平时间轴](docs/screenshots/trendchord-perpetual-monitor.png)](docs/screenshots/trendchord-perpetual-monitor.png)<br>**永续监测** · 持仓量、资金费率与强平 |
+| [![K 线、区间边界和突破失败事件](docs/screenshots/trendchord-structure-events.png)](docs/screenshots/trendchord-structure-events.png)<br>**结构事件** · 对照原边界与收盘价。点选列表里的突破失败事件，可回到对应 K 线。 | [![两个摆动低点和 CVD 底背离确认柱](docs/screenshots/trendchord-cvd-divergence.png)](docs/screenshots/trendchord-cvd-divergence.png)<br>**CVD 底背离** · 价格形成更低的摆动低点，同期 CVD 更高。点选信号可查看两处摆动及确认柱。 |
+| [![多根足迹柱按价档拆分主动买卖](docs/screenshots/trendchord-footprint.png)](docs/screenshots/trendchord-footprint.png)<br>**成交足迹** · 每个价档左侧读主动卖量，右侧读主动买量。描边标出达到阈值的斜向失衡。 | [![成交量差柱与 CVD 曲线](docs/screenshots/trendchord-delta-cvd.png)](docs/screenshots/trendchord-delta-cvd.png)<br>**Delta/CVD** · 上方柱形读每个周期的主动买卖量差，下方曲线读从观测起点累积的差值。 |
+| [![成交气泡和大额主动卖出的红色扩散环](docs/screenshots/trendchord-trade-bubbles.png)](docs/screenshots/trendchord-trade-bubbles.png)<br>**成交气泡** · 横轴是成交时间，纵轴是成交价。颜色表示主动方向，大小表示成交规模，扩散环提示大单。 | [![挂单热力色带、中间价和卖盘变化动效](docs/screenshots/trendchord-liquidity-heatmap.png)](docs/screenshots/trendchord-liquidity-heatmap.png)<br>**盘口热力图** · 色带亮度表示观测到的挂单规模，青线表示盘口中间价，空档表示缺少观测。 |
+| [![成交量分布、成交量峰值价、价值区上下沿和成交 VWAP](docs/screenshots/trendchord-volume-profile.png)](docs/screenshots/trendchord-volume-profile.png)<br>**成交量分布** · 最长横条对应成交最集中的价档（POC）。VAH、VAL 分别是价值区上沿和下沿。 | [![持仓量、资金费率、标记价与强平时间轴](docs/screenshots/trendchord-perpetual-monitor.png)](docs/screenshots/trendchord-perpetual-monitor.png)<br>**永续监测** · 上方读持仓量、资金费率及标记价相对指数价的偏离。下方时间轴记录已观测强平快照。 |
 
 [观看 11 秒动效演示（MP4）](docs/screenshots/trendchord-motion-demo.mp4) · [多图动效场景](docs/screenshots/trendchord-workspace.png)
 

@@ -1,38 +1,33 @@
 # 趋弦 · TrendChord
 
-趋弦是用 Rust 和 GPUI 编写的原生桌面看盘软件，面向数字货币实时价格行为和订单流分析。行情来自币安现货和 USDT 永续公开接口，无需 API Key。软件内可切换简体中文和英文。
+**简体中文** | [English](README.en.md)
 
-TrendChord is a native desktop workspace for live crypto price action and order-flow analysis, built with Rust and GPUI. It uses public Binance Spot and USDT perpetual market data without API keys. The interface is available in Simplified Chinese and English.
+趋弦是用 Rust 和 GPUI 编写的原生桌面看盘软件，用于实时观察数字货币价格行为和订单流。支持币安现货和 USDT 永续公开行情，无需 API Key。
 
-## 界面预览 · Screenshots
+## 界面预览
 
-![订单流工作台，含 K 线、成交足迹、盘口深度和结构事件。 Order-flow workspace with candles, footprint, market depth, and structure events.](docs/screenshots/trendchord-workspace.png)
+![订单流工作台，包含 K 线、成交足迹、盘口深度和结构事件](docs/screenshots/trendchord-workspace.png)
 
-成交气泡近景。红色扩散环标出一笔较大的主动卖出。 Close-up of trade bubbles. The red pulse highlights a large aggressive sell.
+![成交气泡近景，红色扩散环标记一笔大额主动卖出](docs/screenshots/trendchord-trade-bubbles.png)
 
-![成交气泡图中的大额卖出动效。 Large sell pulse on the trade bubble chart.](docs/screenshots/trendchord-trade-bubbles.png)
+- [查看盘口热力图和气泡图同屏截图](docs/screenshots/trendchord-liquidity-and-bubbles.png)
+- [观看 11 秒动效演示（MP4）](docs/screenshots/trendchord-motion-demo.mp4)。内置演示数据展示大单气泡扩散，以及 K 线、成交足迹、盘口热力图和强平时间轴同步更新。
 
-[查看带盘口热力图和气泡图的完整工作台 · Full workspace with liquidity heatmap and trade bubbles](docs/screenshots/trendchord-liquidity-and-bubbles.png)
+## 能看什么
 
-[观看 11 秒动效演示 · Watch the 11-second motion demo (MP4)](docs/screenshots/trendchord-motion-demo.mp4)。内置演示数据展示大单气泡扩散，以及 K 线、成交足迹、盘口热力图和强平时间轴同步更新。 The built-in demo shows large-trade pulses and synchronized updates across candles, footprint, liquidity heatmap, and liquidation timeline.
-
-## 功能 · Features
-
-- 多周期价格图、摆动结构、关键价位、突破与回测事件、锚定 VWAP。 Multi-timeframe price charts, swings, key levels, breakout and retest events, and anchored VWAP.
-- 成交足迹、气泡图、Delta/CVD、成交量分布和盘口流动性热力图。 Footprint, trade bubbles, Delta/CVD, volume profile, and order-book liquidity heatmap.
-- 永续行情监测，包括持仓量、资金费率、标记价与指数价，以及交易所推送的强平快照。 Perpetual monitoring with open interest, funding, mark and index prices, and exchange-reported liquidation snapshots.
-- 可拖拽分屏、独立窗口、联动十字光标和可配置的声光反馈。 Dockable panels, separate windows, linked crosshairs, and configurable visual and audio cues.
-
-## 平台 · Platform status
-
-| 平台 · Platform | 状态 · Status |
+| 视图 | 适合观察 |
 | --- | --- |
-| macOS | 已验证桌面构建与运行，支持原生音效。 Desktop build and runtime verified, with native audio. |
-| Windows / Linux | 待验证应用构建和界面，当前无音效后端。 App builds and UI still need validation. Audio backend pending. |
+| 价格图和趋势背景 | 多周期 K 线、成交量、摆动结构、趋势和区间、支撑阻力、K 线形态、锚定 VWAP |
+| 结构事件 | 盘中越界、收盘确认、回测、突破失败和结构反转。点选事件可回到对应 K 线查看触发价格与边界 |
+| 订单流 | 成交足迹按时间与价档拆分主动买卖，Delta/CVD 显示主动买卖量差，气泡图标出成交时间、价格和大小，成交量分布显示各价位的成交集中程度 |
+| 盘口深度与热力图 | 当前买卖盘、价差和挂单失衡，以及挂单随时间的变化和中间价轨迹 |
+| 永续监测 | 持仓量、资金费率、标记价、指数价和已观测强平快照 |
 
-## 从源码运行 · Run from source
+价格行为规则区分盘中候选与收盘确认。可调整摆动确认、关键区容差和突破缓冲，图层也可以按图表开关。规则依据与实现细节见[开发规划](docs/开发规划.md)。
 
-在 macOS 上准备当前稳定版 Rust 和 Xcode 工具链。 On macOS, use the current stable Rust toolchain and Xcode developer tools.
+## 从源码运行
+
+桌面版已在 **macOS** 验证。准备当前稳定版 Rust 和 Xcode 工具链，然后运行：
 
 ```sh
 git clone https://github.com/tiny-vc/TrendChord.git
@@ -40,15 +35,28 @@ cd TrendChord
 cargo run --locked --features desktop --bin price-action-desktop
 ```
 
+Windows 和 Linux 的应用构建及界面仍待验证。原生音效目前由 macOS 提供。
+
+## 首次使用
+
+1. 点击顶部交易对，选择现货或 USDT 永续，搜索币种或交易对。新工作台默认打开 BTC/USDT 现货。
+2. 从「布局」选择订单流工作台、多周期对照或专注主图。「面板」可添加视图，拖动标题栏重排，拖动分隔条调整大小。面板的「⋯ → 分离到新窗口」可以单独打开该面板。
+3. 在价格图上悬停读取十字光标，拖动平移，滚动缩放。浏览历史后可点「回到最新」。同一市场和品种的面板可联动十字光标时间，也可在面板设置中关闭。
+4. 在订单流下拉菜单切换成交足迹、成交量差、成交气泡或成交量分布。在盘口下拉菜单切换买卖深度或历史热力图。
+5. 在「全局设置 → 常规 → 界面语言」选择简体中文或英文。语言即时应用到已打开的窗口并保存。在「全局设置 → 动效 → 打开声光演示」可以用内置数据体验不同场景。
+
+## 行情覆盖与本地数据
+
+- 实时行情需要能访问币安公开接口。连接中断或正在补齐数据时，界面会显示相应状态。
+- 足迹、CVD、气泡和热力图的历史取决于已观测数据及可恢复的缓存。图表会显示覆盖范围或空档。强平视图依据币安推送的快照统计已观测规模。
+- macOS 将偏好、工作区、画线和有上限的行情缓存保存在 `~/Library/Application Support/TrendChord/`。
+
+## 开发与反馈
+
 ```sh
 cargo test --locked --features desktop
 ```
 
-实时行情依赖所在地能访问币安公开接口。 Live market data requires access to Binance's public endpoints from your location.
+欢迎在 [GitHub Issues](https://github.com/tiny-vc/TrendChord/issues) 提交问题或功能建议。反馈图表问题时，附上系统版本、市场、交易对、周期和复现步骤。
 
-## 开发与许可 · Development and license
-
-欢迎通过 Issues 反馈问题或提议功能。提交问题时请注明系统版本和复现步骤。 Issues and feature proposals are welcome. Include your OS version and steps to reproduce a bug.
-
-- [开发规划](docs/开发规划.md)
-- [MIT License](LICENSE)
+[开发规划](docs/开发规划.md) · [MIT 许可证](LICENSE)

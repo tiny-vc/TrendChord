@@ -145,6 +145,76 @@ mod native {
 #[cfg(target_os = "macos")]
 pub use native::{play, preload};
 
+#[cfg(target_os = "windows")]
+mod native_windows {
+    use std::{f32::consts::TAU, ptr, sync::Mutex, time::Duration};
+    use windows_sys::Win32::Media::Audio::{PlaySoundA, SND_ASYNC, SND_MEMORY, SND_NODEFAULT};
+
+    const SAMPLE_RATE: u32 = 24_000;
+    static ACTIVE: Mutex<Option<Vec<u8>>> = Mutex::new(None);
+
+    pub fn play(name: &'static str, volume: u8) -> Option<Duration> {
+        let (frequency, harmonic, milliseconds) = match name {
+            "Tink" => (1_120., 2., 115),
+            "Glass" => (880., 2.5, 220),
+            "Pop" => (440., 1.5, 100),
+            "Funk" => (390., 2.1, 185),
+            "Morse" => (680., 1.5, 150),
+            "Ping" => (1_320., 2., 190),
+            "Submarine" => (310., 1.7, 245),
+            _ => return None,
+        };
+        let wav = wave(frequency, harmonic, milliseconds, volume);
+        let mut active = ACTIVE.lock().ok()?;
+        // PlaySound replaces the previous waveform when a new one starts.
+        // Keep both buffers live during the call and retain the active one.
+        unsafe {
+            if PlaySoundA(
+                wav.as_ptr(),
+                ptr::null_mut(),
+                SND_ASYNC | SND_MEMORY | SND_NODEFAULT,
+            ) == 0
+            {
+                return None;
+            }
+        }
+        *active = Some(wav);
+        Some(Duration::from_millis(u64::from(milliseconds)))
+    }
+
+    fn wave(frequency: f32, harmonic: f32, milliseconds: u32, volume: u8) -> Vec<u8> {
+        let samples = SAMPLE_RATE * milliseconds / 1_000;
+        let data_bytes = samples * 2;
+        let mut wav = Vec::with_capacity((44 + data_bytes) as usize);
+        wav.extend(b"RIFF");
+        wav.extend((data_bytes + 36).to_le_bytes());
+        wav.extend(b"WAVEfmt ");
+        wav.extend(16_u32.to_le_bytes());
+        wav.extend(1_u16.to_le_bytes()); // PCM
+        wav.extend(1_u16.to_le_bytes()); // Mono
+        wav.extend(SAMPLE_RATE.to_le_bytes());
+        wav.extend((SAMPLE_RATE * 2).to_le_bytes());
+        wav.extend(2_u16.to_le_bytes());
+        wav.extend(16_u16.to_le_bytes());
+        wav.extend(b"data");
+        wav.extend(data_bytes.to_le_bytes());
+        let gain = 0.55 * f32::from(volume.min(100)) / 100.;
+        for sample in 0..samples {
+            let t = sample as f32 / SAMPLE_RATE as f32;
+            let progress = sample as f32 / samples as f32;
+            let envelope = (t / 0.005).min(1.) * (1. - progress).powi(3);
+            let phase = TAU * frequency * t;
+            let tone = 0.8 * phase.sin() + 0.2 * (harmonic * phase).sin();
+            let amplitude = (tone * envelope * gain * f32::from(i16::MAX)) as i16;
+            wav.extend(amplitude.to_le_bytes());
+        }
+        wav
+    }
+}
+
+#[cfg(target_os = "windows")]
+pub use native_windows::play;
+
 #[cfg(test)]
 mod tests {
     use super::*;

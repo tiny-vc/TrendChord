@@ -37,6 +37,33 @@ jobs:
           }
           & $compiler "/DAppVersion=$version" 'packaging\windows\trendchord.iss'
           if ($LASTEXITCODE -ne 0) { throw 'Inno Setup compilation failed' }
+      - name: Launch the installed desktop application
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem 'target\windows-installer\*-Setup.exe' | Select-Object -First 1
+          if (-not $setup) { throw 'Windows installer is missing' }
+          $installer = Start-Process -FilePath $setup.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          if ($installer.ExitCode -ne 0) { throw "Installer exited with code $($installer.ExitCode)" }
+          $app = Join-Path $env:LOCALAPPDATA 'Programs\TrendChord\TrendChord.exe'
+          $process = Start-Process -FilePath $app -PassThru
+          try {
+            $deadline = [DateTime]::UtcNow.AddSeconds(30)
+            do {
+              $process.Refresh()
+              if ($process.HasExited) { throw "TrendChord exited with code $($process.ExitCode)" }
+              if ($process.MainWindowHandle -ne [IntPtr]::Zero) { break }
+              Start-Sleep -Milliseconds 500
+            } while ([DateTime]::UtcNow -lt $deadline)
+            if ($process.MainWindowHandle -eq [IntPtr]::Zero) { throw 'TrendChord did not create a main window' }
+            if ($process.WaitForExit(4000)) { throw "TrendChord closed shortly after launch with code $($process.ExitCode)" }
+            Write-Host "TrendChord opened a desktop window: $($process.MainWindowTitle)"
+          } finally {
+            if (-not $process.HasExited) {
+              if (-not $process.CloseMainWindow() -or -not $process.WaitForExit(3000)) {
+                Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+              }
+            }
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: trendchord-windows-x64

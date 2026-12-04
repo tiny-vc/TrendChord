@@ -23,8 +23,11 @@ objc2 = { version = "0.6", optional = true }
 objc2-app-kit = { version = "0.3", default-features = false, features = ["NSAppearance", "NSApplication", "NSResponder", "NSSound", "std"], optional = true }
 objc2-foundation = { version = "0.3", default-features = false, features = ["NSString", "std"], optional = true }
 
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Media_Audio"], optional = true }
+
 [features]
-desktop = ["dep:gpui", "dep:async-channel", "dep:futures-util", "dep:serde", "dep:serde_json", "dep:time", "dep:tokio", "dep:tokio-tungstenite", "dep:zed-reqwest", "dep:objc2", "dep:objc2-app-kit", "dep:objc2-foundation"]
+desktop = ["dep:gpui", "dep:async-channel", "dep:futures-util", "dep:serde", "dep:serde_json", "dep:time", "dep:tokio", "dep:tokio-tungstenite", "dep:zed-reqwest", "dep:objc2", "dep:objc2-app-kit", "dep:objc2-foundation", "dep:windows-sys"]
 
 [[bin]]
 name = "price-action-desktop"

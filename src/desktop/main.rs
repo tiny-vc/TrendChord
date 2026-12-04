@@ -245,7 +245,7 @@ impl Audio {
         }
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     fn playback(self, signal: usize, volume: u8) -> Option<Duration> {
         let sounds = match self {
             Self::Muted => return None,
@@ -260,14 +260,14 @@ impl Audio {
     }
 
     fn play(self, signal: usize, volume: u8) {
-        #[cfg(target_os = "macos")]
+        #[cfg(any(target_os = "macos", target_os = "windows"))]
         let _ = self.playback(signal, volume);
-        #[cfg(not(target_os = "macos"))]
+        #[cfg(not(any(target_os = "macos", target_os = "windows")))]
         let _ = (signal, volume);
     }
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "windows"))]
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
 enum SoundPreview {
     #[default]
@@ -787,9 +787,9 @@ struct Session {
     drawings: drawings::Store,
     drawings_write_failed: bool,
     settings_write_failed: bool,
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     sound_preview: SoundPreview,
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     pending_sound_preview: Option<(Audio, u8)>,
 }
 
@@ -1072,7 +1072,7 @@ impl Session {
         if previous.direction_palette != self.preferences.direction_palette {
             self.preferences.direction_palette.install();
         }
-        #[cfg(target_os = "macos")]
+        #[cfg(any(target_os = "macos", target_os = "windows"))]
         if self.sound_preview != SoundPreview::Playing
             && (previous.audio != self.preferences.audio
                 || previous.volume != self.preferences.volume)
@@ -1103,7 +1103,7 @@ impl Session {
         });
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     fn preview_sound(&mut self, cx: &mut Context<Self>) {
         let (audio, volume) = (self.preferences.audio, self.preferences.volume);
         if audio == Audio::Muted || volume == 0 {
@@ -1510,9 +1510,9 @@ fn main() {
             drawings: drawings::Store::load(),
             drawings_write_failed: false,
             settings_write_failed: false,
-            #[cfg(target_os = "macos")]
+            #[cfg(any(target_os = "macos", target_os = "windows"))]
             sound_preview: SoundPreview::Idle,
-            #[cfg(target_os = "macos")]
+            #[cfg(any(target_os = "macos", target_os = "windows"))]
             pending_sound_preview: None,
         });
         session.update(cx, Session::refresh_structure_watches);
@@ -5674,7 +5674,7 @@ impl Terminal {
                             .on_click(cx.listener(move |this, _, _, cx| {
                                 this.session.update(cx, |session, cx| {
                                     session.change_preferences(cx, |prefs| prefs.audio = audio);
-                                    #[cfg(target_os = "macos")]
+                                    #[cfg(any(target_os = "macos", target_os = "windows"))]
                                     session.preview_sound(cx);
                                 });
                             })),
@@ -5893,7 +5893,7 @@ impl Terminal {
     }
 
     fn sound_preview_control(&self, cx: &mut Context<Self>) -> Div {
-        #[cfg(not(target_os = "macos"))]
+        #[cfg(not(any(target_os = "macos", target_os = "windows")))]
         {
             let _ = cx;
             div()
@@ -5906,7 +5906,7 @@ impl Terminal {
                     "Sound is unavailable on this platform"
                 ))
         }
-        #[cfg(target_os = "macos")]
+        #[cfg(any(target_os = "macos", target_os = "windows"))]
         {
             let session = self.session.read(cx);
             let prefs = &session.preferences;
